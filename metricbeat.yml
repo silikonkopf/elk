@@ -1,0 +1,10 @@
+metricbeat.modules:
+  - module: system
+    metricsets: ["cpu", "load", "memory", "network", "process"]
+    period: 10s
+
+  - module: docker
+    hosts: ["unix:///var/run/docker.sock"]
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]

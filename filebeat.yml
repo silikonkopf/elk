@@ -1,0 +1,9 @@
+filebeat.inputs:
+  - type: filestream
+    id: demo-logs
+    enabled: true
+    paths:
+      - /demo_logs/app.log
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
